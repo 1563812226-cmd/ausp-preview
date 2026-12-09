@@ -104,7 +104,11 @@
     const filmVideo = film.querySelector('video');
     filmOpen.onclick = () => { film.showModal(); filmVideo.play().catch(() => {}); };
     filmClose.onclick = () => film.close();
-    film.addEventListener('click', e => { if (e.target === film) film.close(); });
+    film.addEventListener('click', e => {
+      if (e.target !== film) return;
+      const r = film.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) film.close();
+    });
     film.addEventListener('close', () => filmVideo.pause());
   }
 
