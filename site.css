@@ -332,22 +332,18 @@ input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--poem
 .h-manifesto-side{grid-column:9/13;display:grid;gap:14px;padding-top:18px;border-top:1px solid var(--rule);font-size:15px;line-height:1.55;color:var(--mute)}
 .h-manifesto-side a{color:var(--fg);font-weight:600;justify-self:start}
 
-/* Act 3: Whole-venue flagship occupies generous editorial space (1 hero wide + 3 supporting zone frames) */
+/* Act 3: Whole-venue flagship — one pure, uncut wide-angle visual with concise theme copy below */
 .h-venues{padding:0 var(--pad);margin-top:clamp(44px,6vw,92px)}
-.h-sec-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px 28px;padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--rule)}
+.h-sec-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px 28px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--rule)}
 .h-sec-bar a{font-weight:600;white-space:nowrap}
 .h-sec-links{display:flex;flex-wrap:wrap;gap:22px}
-.h-venue-lead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(22px,3vw,42px) var(--col);align-items:end}
-.h-venue-main{grid-column:1/9;display:block;text-decoration:none}
-.h-venue-main .ph{aspect-ratio:16/10}
-.h-venue-copy{grid-column:9/13;display:grid;gap:14px;align-content:end}
-.h-venue-copy h3{font-family:var(--display);font-size:clamp(26px,2.7vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.08}
-.h-venue-copy p{font-size:15px;line-height:1.55;color:var(--mute)}
-.h-venue-acts{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:6px;font-weight:600}
-.h-venue-zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col);margin-top:var(--col)}
-.h-venue-zones figure{display:grid;gap:8px}
-.h-venue-zones .ph{aspect-ratio:16/10}
-.h-venue-zones figcaption{margin:0;font-size:13px;color:var(--mute)}
+.h-wide-stage{display:block;text-decoration:none}
+.h-wide-stage .ph{aspect-ratio:16/9;max-height:84vh}
+.h-wide-cap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px var(--col);align-items:end;padding-top:clamp(20px,2.4vw,34px)}
+.h-wide-title{grid-column:1/8;display:grid;gap:8px}
+.h-wide-title h3{font-family:var(--display);font-size:clamp(28px,3.2vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.06}
+.h-wide-title p{font-size:clamp(16px,1.35vw,19px);line-height:1.45;color:var(--mute);max-width:34em}
+.h-wide-acts{grid-column:8/13;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 26px;font-weight:600}
 
 /* Act 4: Aesthetics of Attention — gallery charcoal-black stage with two dedicated film slots + 4 compact reach frames */
 .h-attention{margin-top:var(--gap);padding:clamp(80px,10vw,144px) var(--pad) clamp(64px,8vw,112px)}
@@ -380,17 +376,12 @@ input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--poem
 .h-att-foot p{font-size:clamp(17px,1.45vw,21px);font-weight:500;color:var(--fg);max-width:30em}
 .h-att-foot a{font-family:var(--display);font-size:clamp(17px,1.4vw,20px);font-weight:700;color:var(--sun);text-decoration:underline;text-underline-offset:6px;white-space:nowrap}
 
-/* Act 5: Single works & point installations — refined, denser showcase with clear hierarchy */
+/* Act 5: Signature visual + compact single-works & point installations below */
 .h-points{padding:0 var(--pad);margin-top:var(--gap)}
-.h-sig-split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3.5vw,48px) var(--col);align-items:center;margin-bottom:clamp(48px,6vw,84px)}
-.h-sig-copy{grid-column:1/6;display:grid;gap:16px;align-content:center}
-.h-sig-copy h3{font-family:var(--display);font-size:clamp(30px,3.6vw,54px);font-weight:700;letter-spacing:-.035em;line-height:1.04}
-.h-sig-copy p{font-size:16px;line-height:1.55;color:var(--mute);max-width:28em}
-.h-sig-specs{display:grid;gap:8px;margin-top:4px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
-.h-sig-specs li b{color:var(--fg);font-weight:600;margin-inline-end:8px}
-.h-sig-copy a{font-weight:600;justify-self:start;margin-top:6px}
-.h-sig-media{grid-column:6/13;display:block;text-decoration:none}
-.h-sig-media .ph{aspect-ratio:16/10}
+.h-sig-wide{margin-bottom:clamp(56px,7vw,108px)}
+.h-sig-wide .h-wide-stage .ph{aspect-ratio:16/9;max-height:76vh}
+.h-point-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:14px 28px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--rule)}
+.h-point-head h3{font-family:var(--display);font-size:clamp(22px,2.2vw,32px);font-weight:700;letter-spacing:-.025em}
 .h-point-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,42px) var(--col)}
 .h-pcard{display:grid;gap:10px;align-content:start;text-decoration:none}
 .h-pcard .ph{aspect-ratio:4/5}
@@ -581,8 +572,9 @@ body:lang(ar){line-height:1.75}
   .scene-steps .ph{display:block;aspect-ratio:4/5;margin-bottom:10px}
   .sec-head{flex-wrap:wrap}
   .h-manifesto{padding-top:clamp(64px,12vw,96px)}
-  .h-manifesto .say,.h-manifesto-side,.h-venue-main,.h-venue-copy,.h-att-title,.h-att-stat,.h-sig-copy,.h-sig-media{grid-column:1/-1}
-  .h-venue-zones{grid-template-columns:1fr;gap:18px}
+  .h-manifesto .say,.h-manifesto-side,.h-wide-title,.h-wide-acts,.h-att-title,.h-att-stat{grid-column:1/-1}
+  .h-wide-acts{justify-content:flex-start}
+  .h-wide-stage .ph,.h-sig-wide .h-wide-stage .ph{aspect-ratio:4/3}
   .h-att-films{grid-template-columns:1fr;gap:28px}
   .h-att-strip,.h-point-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px var(--col)}
   .guide-split{grid-template-columns:1fr}
