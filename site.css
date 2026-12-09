@@ -72,7 +72,7 @@ a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
 /* language: the current one as a small code beside the Menu button, the list drops under it */
 details.lang{position:relative;border:0;font-size:15px}
 .lang summary{padding:12px 0;padding-inline-end:16px;font-size:14px;font-weight:600;letter-spacing:.08em;line-height:1.2}
-.lang summary::after,details.lang[open] summary::after{content:"";color:inherit;inset-inline-end:2px;top:14px;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.lang summary::after,details.lang[open] summary::after{content:"";color:inherit;inset-inline-end:2px;top:50%;margin-top:-4px;width:6px;height:6px;font-size:14px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
 .lang div{position:absolute;inset-inline-end:0;top:100%;display:grid;min-width:150px;padding:6px 0;background:#fff;color:#0b1f16;box-shadow:0 10px 30px rgba(11,31,22,.18)}
 .lang div a{padding:10px 16px;text-decoration:none;white-space:nowrap}
 .lang div a:hover{background:#ffd83a}
@@ -249,7 +249,7 @@ html:not(.m) .marq-row .marq-set{justify-content:flex-start;padding-inline-start
 .facts dd{font-size:clamp(18px,1.5vw,22px);font-weight:500}
 /* facts and notes still to be supplied: shown in the preview only while SHOW_TODO is on */
 .facts .todo dd,.lines li.todo span{color:var(--mute);font-weight:400;font-size:15px}
-.facts .todo dd::before,.lines li.todo span::before{content:'';display:inline-block;width:18px;border-top:1px dashed currentColor;vertical-align:middle;margin-right:8px}
+.facts .todo dd::before,.lines li.todo span::before{content:'';display:inline-block;width:18px;border-top:1px dashed currentColor;vertical-align:middle;margin-inline-end:8px}
 /* short lists of plain points, in even columns */
 .points{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0 var(--col);margin-top:var(--mid)}
 .sec-head+.points,.chap .points{margin-top:0}
@@ -295,13 +295,16 @@ details>p{padding:0 0 26px;max-width:36em}
 form{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
 input,select,textarea{width:100%;font:inherit;font-size:17px;color:var(--fg);background:transparent;border:0;border-bottom:1px solid #8a8a8a;padding:10px 0;border-radius:0;min-height:46px}
-select{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") right 2px center/12px no-repeat;padding-inline-end:24px}
+select{-webkit-appearance:none;-moz-appearance:none;appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E") right 2px center/12px no-repeat;padding-inline-end:24px}
+select::-ms-expand{display:none}
 [dir=rtl] select{background-position:left 2px center}
 textarea{min-height:110px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--poem);box-shadow:0 1px 0 var(--poem)}
+[aria-invalid="true"]{border-bottom-color:#b42318;box-shadow:0 1px 0 #b42318}
 .full{grid-column:1/-1}
 .form-acts{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
 .form-note{font-size:15px;color:var(--mute);min-height:22px}
+.form-note.err{color:#b42318}
 
 /* footer: one deep green block. The closing invitation; our name with one line about us beside three short lists; the legal line; then the name once more, large and tone on tone, running off the bottom edge */
 .foot{margin-top:var(--gap);padding:var(--gap) var(--pad) 0;background:linear-gradient(180deg,#0c3324 0,#0c3324 58%,#08281b 100%)}
@@ -396,14 +399,12 @@ dialog div{display:flex;justify-content:flex-end;padding:6px 16px 10px}
 .wa-float span{position:absolute;inset-inline-end:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;padding:9px 14px;background:#fff;color:#0b1f16;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(11,31,22,.16);opacity:0;pointer-events:none;transition:opacity .3s}
 .wa-float:hover{transform:translateY(-2px)}
 .wa-float:hover span,.wa-float:focus-visible span{opacity:1}
-body.cookie-up .wa-float{bottom:calc(var(--cookie-h,0px) + 14px)}
-
-/* cookie consent */
-.cookie{position:fixed;inset-inline-start:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:18;max-width:min(560px,calc(100vw - 28px));padding:20px 22px;background:#fff;color:#000;border:1px solid #d9d9d9;box-shadow:0 18px 50px rgba(0,0,0,.12);display:grid;gap:14px;font-size:15px;line-height:1.45}
+/* cookie consent: sits beside the WhatsApp button on desktop (never covering the hero title/CTA on the start side), full-width compact bar on small screens */
+.cookie{position:fixed;inset-inline-end:calc(clamp(16px,2vw,28px) + 74px);bottom:clamp(14px,2vw,28px);z-index:18;max-width:min(420px,calc(100vw - 110px));padding:16px 18px;background:#fff;color:#000;border:1px solid #d9d9d9;box-shadow:0 18px 50px rgba(0,0,0,.12);display:grid;gap:12px;font-size:14px;line-height:1.45}
 .cookie[hidden]{display:none}
 .cookie a{color:inherit}
-.cookie-acts{display:flex;gap:22px;align-items:center}
-.cookie .btn{padding:12px 22px;font-size:15px;background:#0c3324;color:#fff}
+.cookie-acts{display:flex;gap:20px;align-items:center}
+.cookie .btn{padding:10px 20px;font-size:14px;background:#0c3324;color:#fff}
 .cookie-open{padding:0;font-size:13px;color:var(--mute)}
 
 /* contact: three ways to reach us, then the people, in plain rows */
@@ -467,6 +468,7 @@ body:lang(ar){line-height:1.75}
   .hero-pic{height:auto;min-height:0;max-height:none;aspect-ratio:4/5}
   .hero-in{padding-inline-end:var(--pad)}
   .hero-cap{inset-inline:var(--pad) auto;bottom:auto;top:84px}
+  .hero.split .hero-cap{top:auto;bottom:14px;inset-inline:14px auto}
   .head>*,.head .lead{grid-column:1/-1}
   .stick{position:static}
   .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -503,7 +505,7 @@ body:lang(ar){line-height:1.75}
   .scene-steps .ph{display:block;aspect-ratio:4/5;margin-bottom:10px}
   .sec-head{flex-wrap:wrap}
 }
-@media(max-width:760px){.marq-row{grid-template-columns:1fr;gap:14px;padding-inline-start:0}.marq-region{padding:0 var(--pad);max-width:none}html:not(.m) .marq-row .marq-set{padding-inline-start:var(--pad)}}
-@media(max-width:620px){.wa-float{width:52px;height:52px}.wa-float svg{width:27px;height:27px}.cookie{inset-inline-end:14px}}
+@media(max-width:760px){.marq-row{grid-template-columns:1fr;gap:14px;padding-inline-start:0}.marq-region{padding:0 var(--pad);max-width:none}html:not(.m) .marq-row .marq-set{padding-inline-start:var(--pad)}.cookie{inset-inline:12px;bottom:12px;max-width:none;padding:14px 16px;gap:10px;font-size:13.5px}body.cookie-up .wa-float{bottom:calc(var(--cookie-h,0px) + 26px)}}
+@media(max-width:620px){.wa-float{width:52px;height:52px}.wa-float svg{width:27px;height:27px}}
 @media(max-width:520px){.points{grid-template-columns:1fr}form{grid-template-columns:1fr}.spec th{width:40%}.lines li{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

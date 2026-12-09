@@ -12,7 +12,12 @@
   };
   menuBtn.onclick = () => setMenu(true);
   menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('a, .menu-close')) { setMenu(false); if (!e.target.closest('a')) menuBtn.focus(); } });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (menu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+      $$('details.lang[open]').forEach(d => { d.open = false; d.querySelector('summary')?.focus(); });
+    }
+  });
   addEventListener('pageshow', () => setMenu(false));
 
   /* Language. The choice made in the header menu is remembered, so the page never sends the visitor back to another language; the menu closes when the pointer goes elsewhere. */
@@ -38,7 +43,7 @@
     /* Text settles into place as it is reached: a short rise, staggered among its neighbours. */
     const UP = '.sec-head, .stick > *, .lines > li, .vlist > li, .tri > div, .tiles > li, .logos > h2, .marq-row, .head > :not([data-rise]), .hero-in > :not([data-rise]), .prose > *, .story > *, .card-cap, figcaption, .foot-cta > .btn, .points > li, .recruit > .over, .recruit-in > *, .state > .s, .ig-row > li, .toc, .filters, .facts > div, details, .feat-in > *, .fig > *, .team-fact, .nextp-in > *';
     $$(UP).forEach(el => {
-      if (el.closest('.hz, .grow, .scene, dialog, .marq, .menu, details details')) return;
+      if (el.closest('header, .hz, .grow, .scene, dialog, .marq, .menu, details details')) return;
       let i = 0, q = el; while ((q = q.previousElementSibling)) if (q.classList.contains('up')) i++;
       el.classList.add('up'); el.style.setProperty('--i', Math.min(i, 6)); seen.observe(el);
     });
@@ -99,6 +104,7 @@
     const filmVideo = film.querySelector('video');
     filmOpen.onclick = () => { film.showModal(); filmVideo.play().catch(() => {}); };
     filmClose.onclick = () => film.close();
+    film.addEventListener('click', e => { if (e.target === film) film.close(); });
     film.addEventListener('close', () => filmVideo.pause());
   }
 
@@ -106,11 +112,21 @@
   const filters = $('filters');
   if (wallEl && filters) {
     const cards = $$('.card', wallEl), tabs = $$('button', filters);
+    const revealVisible = () => {
+      for (const c of cards) {
+        if (c.hidden) continue;
+        const r = c.getBoundingClientRect();
+        if (r.top < innerHeight * 1.15 && r.bottom > 0) {
+          c.querySelectorAll('.ph, .up').forEach(el => el.classList.add('in'));
+        }
+      }
+    };
     const show = (v, write) => {
       if (!tabs.some(t => t.dataset.show === v)) v = 'all';
       tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.show === v)));
       cards.forEach(c => { c.hidden = v !== 'all' && !c.dataset.kind.split(' ').includes(v); });
       if (write) try { history.replaceState(null, '', v === 'all' ? location.pathname : '?show=' + v); } catch (e) {}
+      revealVisible();
       tick();
     };
     filters.addEventListener('click', e => { const t = e.target.closest('button'); if (t) show(t.dataset.show, true); });
@@ -121,23 +137,46 @@
   const brief = $('brief');
   if (brief) {
     const q = new URLSearchParams(location.search), f = brief.elements, wa = $('send-wa'), mail = $('send-mail'), note = $('note');
-    if (q.get('project')) f.notes.value = 'Interested in: ' + q.get('project');
-    if (q.get('mode') === 'partner') f.notes.value = ('Partner or agent enquiry. ' + f.notes.value).trim();
+    const msgReq = brief.dataset.msgReq || 'Please fill in your name and email or WhatsApp.';
+    const msgPreview = brief.dataset.msgPreview || 'This is a preview, so nothing was sent. On the live site this goes straight to the AUSP inbox. The WhatsApp and email buttons already work.';
+    const msgInterest = brief.dataset.msgInterest || 'Interested in:';
+    const msgPartner = brief.dataset.msgPartner || 'Partner or agent enquiry.';
+    if (q.get('project')) f.notes.value = msgInterest + ' ' + q.get('project');
+    if (q.get('mode') === 'partner') f.notes.value = (msgPartner + ' ' + f.notes.value).trim();
     const text = () => [
       'Project brief for AUSP ART',
-      'Name: ' + (f.name.value || '-') + (f.company.value ? ', ' + f.company.value : ''),
-      'Contact: ' + (f.contact.value || '-'),
-      'City and country: ' + (f.place.value || '-'),
-      'Install date: ' + (f.date.value || '-'),
+      'Name: ' + (f.name.value.trim() || '-') + (f.company.value.trim() ? ', ' + f.company.value.trim() : ''),
+      'Contact: ' + (f.contact.value.trim() || '-'),
+      'City and country: ' + (f.place.value.trim() || '-'),
+      'Install date: ' + (f.date.value.trim() || '-'),
       'Budget: ' + (f.budget.value || 'not decided'),
-      f.notes.value ? 'About the project: ' + f.notes.value : ''
+      f.notes.value.trim() ? 'About the project: ' + f.notes.value.trim() : ''
     ].filter(Boolean).join('\n');
     const sync = () => {
       wa.href = 'https://wa.me/8615651586903?text=' + encodeURIComponent(text());
       mail.href = 'mailto:alec@auspiciousskyart.com?subject=' + encodeURIComponent('Project brief') + '&body=' + encodeURIComponent(text());
     };
-    brief.addEventListener('input', sync); sync();
-    brief.addEventListener('submit', e => { e.preventDefault(); note.textContent = 'This is a preview, so nothing was sent. On the live site this goes straight to the AUSP inbox. The WhatsApp and email buttons already work.'; });
+    brief.addEventListener('input', e => {
+      if (e.target.hasAttribute('aria-invalid') && e.target.value.trim()) {
+        e.target.removeAttribute('aria-invalid');
+        if (!brief.querySelector('[aria-invalid="true"]')) { note.classList.remove('err'); note.textContent = ''; }
+      }
+      sync();
+    });
+    sync();
+    brief.addEventListener('submit', e => {
+      e.preventDefault();
+      const missing = [f.name, f.contact].filter(el => !el.value.trim());
+      [f.name, f.contact].forEach(el => el.setAttribute('aria-invalid', String(!el.value.trim())));
+      if (missing.length) {
+        note.classList.add('err');
+        note.textContent = msgReq;
+        missing[0].focus();
+        return;
+      }
+      note.classList.remove('err');
+      note.textContent = msgPreview;
+    });
   }
 
   /* Cookie consent. Analytics load only after "Accept", and only on the real domain, so previews never count as visits. */
@@ -153,7 +192,9 @@
       gtag('js', new Date()); gtag('config', GA);
       const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA; document.head.append(sc);
     };
-    const show = on => { ck.hidden = !on; body.classList.toggle('cookie-up', on); if (on) body.style.setProperty('--cookie-h', ck.offsetHeight + 'px'); };
+    const syncCookieH = () => { if (!ck.hidden) body.style.setProperty('--cookie-h', ck.offsetHeight + 'px'); };
+    const show = on => { ck.hidden = !on; body.classList.toggle('cookie-up', on); syncCookieH(); };
+    addEventListener('resize', syncCookieH);
     ck.addEventListener('click', e => {
       const btn = e.target.closest('[data-consent]'); if (!btn) return;
       const v = btn.dataset.consent; save(v); show(false);
