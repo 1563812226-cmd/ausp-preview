@@ -41,7 +41,7 @@
     const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -7% 0px', threshold: .06 });
     $$('.ph:not(.now), [data-rise]').forEach(el => seen.observe(el));
     /* Text settles into place as it is reached: a short rise, staggered among its neighbours. */
-    const UP = '.sec-head, .stick > *, .lines > li, .vlist > li, .tri > div, .tiles > li, .logos > h2, .marq-row, .head > :not([data-rise]), .hero-in > :not([data-rise]), .prose > *, .story > *, .card-cap, figcaption, .foot-cta > .btn, .points > li, .recruit > .over, .recruit-in > *, .state > .s, .ig-row > li, .toc, .filters, .facts > div, details, .feat-in > *, .fig > *, .team-fact, .nextp-in > *, .h-manifesto-side, .h-flagship-meta > li, .h-att-head > p, .h-att-stat > *, .h-att-card, .h-att-foot';
+    const UP = '.sec-head, .stick > *, .lines > li, .vlist > li, .tri > div, .tiles > li, .logos > h2, .marq-row, .head > :not([data-rise]), .hero-in > :not([data-rise]), .prose > *, .story > *, .card-cap, figcaption, .foot-cta > .btn, .points > li, .recruit > .over, .recruit-in > *, .state > .s, .ig-row > li, .toc, .filters, .facts > div, details, .feat-in > *, .fig > *, .team-fact, .nextp-in > *, .h-manifesto-side, .h-sec-bar, .h-venue-copy, .h-att-title > p, .h-att-stat > *, .h-film-slot, .h-att-mini, .h-att-foot, .h-sig-copy, .h-pcard, .guide-split-copy';
     $$(UP).forEach(el => {
       if (el.closest('header, .hz, .grow, .scene, dialog, .marq, .menu, details details')) return;
       let i = 0, q = el; while ((q = q.previousElementSibling)) if (q.classList.contains('up')) i++;
