@@ -415,6 +415,7 @@ dialog div{display:flex;justify-content:flex-end;padding:6px 16px 10px}
 .tbc{color:var(--mute);font-weight:500}
 
 .team-fact{margin-top:clamp(36px,4vw,64px)}
+.team .ph>img{object-position:50% 15%}
 .team>.guide,.team>.film-empty{margin-bottom:clamp(28px,3vw,48px)}
 
 /* about: a contents line, the process drawn sideways */
