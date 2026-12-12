@@ -113,7 +113,7 @@ details.lang{position:relative;border:0;font-size:15px}
 
 /* a picture across the whole page with its title set on it: the signature series on the home page, whole venues on the services page */
 .feat{position:relative;display:block;margin-top:var(--gap);color:#fff;text-decoration:none}
-.feat .ph{height:min(92vh,62vw);min-height:440px}
+.feat .ph{width:100%;height:min(92vh,62vw);min-height:440px}
 .feat .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 28%,rgba(0,0,0,.76))}
 .feat-in{position:absolute;z-index:1;inset:auto 0 0 0;padding:0 var(--pad) clamp(30px,4.6vw,68px);display:grid;gap:14px;justify-items:start}
 .feat-text{font-size:clamp(20px,1.9vw,30px);font-weight:500;line-height:1.25}
@@ -326,24 +326,13 @@ input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--poem
 /* the large name: set in Archivo, bold and wide, at exactly the width of the column (--mark-w em of ink), lit from above and sinking into the ground, its last part below the edge */
 .foot-mark{--mark-w:5.72;container-type:inline-size;margin-top:clamp(28px,4vw,64px);user-select:none;-webkit-user-select:none}
 .foot-mark span{display:block;direction:ltr;height:.674em;overflow:hidden;font-family:"Archivo",sans-serif;font-size:16vw;font-size:calc(100cqw/var(--mark-w));font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:.79;white-space:nowrap;background:linear-gradient(180deg,#34383d,#131416);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* homepage: clear scale hierarchy — large whole-venue feature, charcoal Aesthetics of Attention film stage, compact single-works & point installations */
+/* homepage: full-bleed cinema opening, pure white manifesto, full-bleed #grow whole-venue expand, charcoal Aesthetics of Attention stage, full-bleed Sky Ocean feature, compact point works below */
 .h-manifesto{padding:clamp(84px,11vw,156px) var(--pad) clamp(28px,4vw,56px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3.5vw,48px) var(--col);align-items:end}
 .h-manifesto .say{grid-column:1/9;max-width:17em;font-size:clamp(28px,3.6vw,56px);line-height:1.12;letter-spacing:-.035em;text-align:start}
 .h-manifesto-side{grid-column:9/13;display:grid;gap:14px;padding-top:18px;border-top:1px solid var(--rule);font-size:15px;line-height:1.55;color:var(--mute)}
 .h-manifesto-side a{color:var(--fg);font-weight:600;justify-self:start}
-
-/* Act 3: Whole-venue flagship — one pure, uncut wide-angle visual with concise theme copy below */
-.h-venues{padding:0 var(--pad);margin-top:clamp(44px,6vw,92px)}
-.h-sec-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px 28px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--rule)}
-.h-sec-bar a{font-weight:600;white-space:nowrap}
-.h-sec-links{display:flex;flex-wrap:wrap;gap:22px}
-.h-wide-stage{display:block;text-decoration:none}
-.h-wide-stage .ph{aspect-ratio:16/9;max-height:84vh}
-.h-wide-cap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px var(--col);align-items:end;padding-top:clamp(20px,2.4vw,34px)}
-.h-wide-title{grid-column:1/8;display:grid;gap:8px}
-.h-wide-title h3{font-family:var(--display);font-size:clamp(28px,3.2vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.06}
-.h-wide-title p{font-size:clamp(16px,1.35vw,19px);line-height:1.45;color:var(--mute);max-width:34em}
-.h-wide-acts{grid-column:8/13;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 26px;font-weight:600}
+.h-manifesto+.grow{margin-top:clamp(36px,5vw,72px)}
+.grow+.h-attention{margin-top:0}
 
 /* Act 4: Aesthetics of Attention — gallery charcoal-black stage with two dedicated film slots + 4 compact reach frames */
 .h-attention{margin-top:var(--gap);padding:clamp(80px,10vw,144px) var(--pad) clamp(64px,8vw,112px)}
@@ -376,12 +365,12 @@ input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--poem
 .h-att-foot p{font-size:clamp(17px,1.45vw,21px);font-weight:500;color:var(--fg);max-width:30em}
 .h-att-foot a{font-family:var(--display);font-size:clamp(17px,1.4vw,20px);font-weight:700;color:var(--sun);text-decoration:underline;text-underline-offset:6px;white-space:nowrap}
 
-/* Act 5: Signature visual + compact single-works & point installations below */
-.h-points{padding:0 var(--pad);margin-top:var(--gap)}
-.h-sig-wide{margin-bottom:clamp(56px,7vw,108px)}
-.h-sig-wide .h-wide-stage .ph{aspect-ratio:16/9;max-height:76vh}
+/* Act 5: Full-bleed Sky Ocean feature followed by compact single-works & point installations */
+.h-attention+.h-sig-feat{margin-top:0}
+.h-points{padding:0 var(--pad);margin-top:clamp(56px,7vw,108px)}
 .h-point-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:14px 28px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--rule)}
 .h-point-head h3{font-family:var(--display);font-size:clamp(22px,2.2vw,32px);font-weight:700;letter-spacing:-.025em}
+.h-sec-links{display:flex;flex-wrap:wrap;gap:22px;font-weight:600}
 .h-point-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,42px) var(--col)}
 .h-pcard{display:grid;gap:10px;align-content:start;text-decoration:none}
 .h-pcard .ph{aspect-ratio:4/5}
@@ -572,9 +561,7 @@ body:lang(ar){line-height:1.75}
   .scene-steps .ph{display:block;aspect-ratio:4/5;margin-bottom:10px}
   .sec-head{flex-wrap:wrap}
   .h-manifesto{padding-top:clamp(64px,12vw,96px)}
-  .h-manifesto .say,.h-manifesto-side,.h-wide-title,.h-wide-acts,.h-att-title,.h-att-stat{grid-column:1/-1}
-  .h-wide-acts{justify-content:flex-start}
-  .h-wide-stage .ph,.h-sig-wide .h-wide-stage .ph{aspect-ratio:4/3}
+  .h-manifesto .say,.h-manifesto-side,.h-att-title,.h-att-stat{grid-column:1/-1}
   .h-att-films{grid-template-columns:1fr;gap:28px}
   .h-att-strip,.h-point-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px var(--col)}
   .guide-split{grid-template-columns:1fr}
