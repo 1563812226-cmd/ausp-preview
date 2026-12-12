@@ -36,16 +36,17 @@
       el.append(o, ' '); return o;
     });
   };
+  const revealables = new Set();
   if (motion) {
     $$('[data-rise]').forEach(el => split(el, 'w'));
-    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -7% 0px', threshold: .06 });
-    $$('.ph:not(.now), [data-rise]').forEach(el => seen.observe(el));
+    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealables.delete(e.target); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -4% 0px', threshold: .01 });
+    $$('.ph:not(.now), [data-rise]').forEach(el => { revealables.add(el); seen.observe(el); });
     /* Text settles into place as it is reached: a short rise, staggered among its neighbours. */
     const UP = '.sec-head, .stick > *, .lines > li, .vlist > li, .tri > div, .tiles > li, .logos > h2, .marq-row, .head > :not([data-rise]), .hero-in > :not([data-rise]), .prose > *, .story > *, .card-cap, figcaption, .foot-cta > .btn, .points > li, .recruit > .over, .recruit-in > *, .state > .s, .ig-row > li, .toc, .filters, .facts > div, details, .feat-in > *, .fig > *, .team-fact, .nextp-in > *, .h-manifesto-side, .h-att-title > p, .h-att-stat > *, .h-film-slot, .h-att-mini, .h-att-foot, .h-point-head, .h-pcard, .guide-split-copy';
     $$(UP).forEach(el => {
       if (el.closest('header, .hz, .grow, .scene, dialog, .marq, .menu, details details')) return;
       let i = 0, q = el; while ((q = q.previousElementSibling)) if (q.classList.contains('up')) i++;
-      el.classList.add('up'); el.style.setProperty('--i', Math.min(i, 6)); seen.observe(el);
+      el.classList.add('up'); el.style.setProperty('--i', Math.min(i, 6)); revealables.add(el); seen.observe(el);
     });
   }
 
@@ -74,6 +75,13 @@
       if (n !== sc.n) { sc.n = n; sc.steps.forEach((li, i) => li.classList.toggle('on', i === n)); sc.imgs.forEach((im, i) => im.classList.toggle('on', i === n)); }
     }
     if (!motion) return;
+    /* Safety net for fast scrolls or direct anchor jumps: never leave already-reached elements invisible */
+    for (const el of revealables) {
+      if (el.offsetParent !== null && el.getBoundingClientRect().top < vh * 1.12) {
+        el.classList.add('in');
+        revealables.delete(el);
+      }
+    }
     if (hero && y < vh * 1.2) hero.style.setProperty('--hp', clamp(y / vh).toFixed(3));
     for (const g of grows) { const r = g.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) g.style.setProperty('--g', clamp((vh * .72 - r.top) / (vh * .56)).toFixed(3)); }
     if (grow) {
